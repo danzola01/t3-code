@@ -37,6 +37,7 @@ export const PROVIDER_PRESENTATION = {
     color: "#8c7bd1",
     driverKind: ProviderDriverKind.make("antigravity"),
   },
+  // oxlint-disable-next-line t3code/no-untranslated-copy -- provider product name
   gemini: { label: "Gemini", color: "#4285f4", driverKind: ProviderDriverKind.make("gemini") },
   pi: {
     label: "Pi",

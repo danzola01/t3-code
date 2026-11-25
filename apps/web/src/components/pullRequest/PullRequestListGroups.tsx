@@ -8,6 +8,7 @@ import {
   UsersIcon,
   type LucideIcon,
 } from "lucide-react";
+import { useMessages } from "gt-react";
 import { useDeferredValue, type RefCallback } from "react";
 
 import { cn } from "~/lib/utils";
@@ -55,11 +56,12 @@ function PullRequestGroupHeader({
   expanded?: boolean;
   onToggle?: () => void;
 }) {
+  const resolve = useMessages();
   const Icon = GROUP_ICONS[group.key] ?? LayersIcon;
   const content = (
     <>
       <Icon aria-hidden className="size-3.5 shrink-0" />
-      <span className="shrink-0">{group.label}</span>
+      <span className="shrink-0">{resolve(group.label)}</span>
       <span className="shrink-0 tabular-nums text-muted-foreground/50">{count}</span>
       <Separator className="min-w-2 flex-1" />
     </>
