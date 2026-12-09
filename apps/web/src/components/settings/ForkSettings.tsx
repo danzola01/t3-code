@@ -21,7 +21,7 @@ export function ForkSettings() {
         if (!cancelled) setState(result);
       },
       () => {
-        if (!cancelled) setError(gt("Could not load Dock appearance. Try reopening Settings."));
+        if (!cancelled) setError(gt`Could not load Dock appearance. Try reopening Settings.`);
       },
     );
     return () => {
@@ -36,7 +36,7 @@ export function ForkSettings() {
     try {
       setState(await bridge.setForkAppearance(settings));
     } catch (cause) {
-      setError(cause instanceof Error ? cause.message : gt("Could not save Dock appearance."));
+      setError(cause instanceof Error ? cause.message : gt`Could not save Dock appearance.`);
     }
     setBusy(false);
   };
@@ -44,26 +44,22 @@ export function ForkSettings() {
   const settings = state?.settings ?? { stealthEnabled: false, stealthIcon: "terminal" };
   const available = state?.availableIcons ?? [];
   const unavailableMessage = !bridge?.getForkAppearance
-    ? gt(
-        "Available in the macOS desktop app. If you already use it, update the desktop app to enable this setting.",
-      )
+    ? gt`Available in the macOS desktop app. If you already use it, update the desktop app to enable this setting.`
     : state && !state.supported
-      ? gt("Dock appearance is available on macOS desktop only.")
+      ? gt`Dock appearance is available on macOS desktop only.`
       : null;
 
   return (
     <SettingsPageContainer>
-      <SettingsSection title={gt("Desktop appearance")}>
+      <SettingsSection title={gt`Desktop appearance`}>
         <SettingsRow
           id="fork-stealth-mode"
-          title={gt("Stealth mode")}
-          description={gt(
-            "Use a Terminal or VS Code icon in this Mac’s Dock. Changes apply immediately and are remembered after restarting.",
-          )}
-          status={unavailableMessage ?? (!state && !error ? gt("Loading appearance…") : undefined)}
+          title={gt`Stealth mode`}
+          description={gt`Use a Terminal or VS Code icon in this Mac’s Dock. Changes apply immediately and are remembered after restarting.`}
+          status={unavailableMessage ?? (!state && !error ? gt`Loading appearance…` : undefined)}
           control={
             <Switch
-              aria-label={gt("Stealth mode")}
+              aria-label={gt`Stealth mode`}
               checked={settings.stealthEnabled}
               disabled={
                 disabled || (!settings.stealthEnabled && !available.includes(settings.stealthIcon))
@@ -74,10 +70,8 @@ export function ForkSettings() {
         />
         <SettingsRow
           id="fork-stealth-icon"
-          title={gt("Stealth icon")}
-          description={gt(
-            "Uses artwork from the installed app. VS Code must be installed in Applications or your user’s Applications folder.",
-          )}
+          title={gt`Stealth icon`}
+          description={gt`Uses artwork from the installed app. VS Code must be installed in Applications or your user’s Applications folder.`}
           control={
             <Select
               value={settings.stealthIcon}
@@ -87,19 +81,19 @@ export function ForkSettings() {
                   void update({ ...settings, stealthIcon });
               }}
             >
-              <SelectTrigger aria-label={gt("Stealth icon")}>
+              <SelectTrigger aria-label={gt`Stealth icon`}>
                 <SelectValue>
-                  {settings.stealthIcon === "terminal" ? gt("Terminal") : gt("VS Code")}
+                  {settings.stealthIcon === "terminal" ? gt`Terminal` : gt`VS Code`}
                 </SelectValue>
               </SelectTrigger>
               <SelectPopup>
                 <SelectItem value="terminal" disabled={!available.includes("terminal")}>
                   <T>Terminal</T>
-                  {available.includes("terminal") ? "" : gt(" (not installed)")}
+                  {available.includes("terminal") ? "" : gt` (not installed)`}
                 </SelectItem>
                 <SelectItem value="vscode" disabled={!available.includes("vscode")}>
                   <T>VS Code</T>
-                  {available.includes("vscode") ? "" : gt(" (not installed)")}
+                  {available.includes("vscode") ? "" : gt` (not installed)`}
                 </SelectItem>
               </SelectPopup>
             </Select>

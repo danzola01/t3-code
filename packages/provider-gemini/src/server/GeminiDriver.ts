@@ -73,6 +73,7 @@ export const GeminiDriver: ProviderDriver<GeminiSettings, GeminiDriverEnv, Path.
     accentColor,
     environment,
     enabled,
+    usageAccess = Effect.succeed(false),
     config,
   }) {
     const latestVersions = yield* ProviderLatestVersions.ProviderLatestVersions;
@@ -112,7 +113,12 @@ export const GeminiDriver: ProviderDriver<GeminiSettings, GeminiDriverEnv, Path.
 
     const checkProvider = Effect.gen(function* () {
       const current = yield* checkGeminiProviderStatus(effectiveConfig, processEnv);
-      if (!effectiveConfig.enabled || !current.installed || current.status !== "ready")
+      if (
+        !effectiveConfig.enabled ||
+        !current.installed ||
+        current.status !== "ready" ||
+        !(yield* usageAccess)
+      )
         return current;
       const { email, plan, usageLimits } = yield* usageReader.read;
       return {

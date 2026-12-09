@@ -223,7 +223,7 @@ function importedThread(row: LegacyThreadRow, importedAt: DateTime.Utc): Orchest
     projectId: ProjectId.make(row.project_id),
     title: row.title.trim() === "" ? "Untitled thread" : row.title,
     ...(row.title_state_json && isManualLegacyTitle(parseJson(row.title_state_json))
-      ? { titleSource: "manual" as const }
+      ? { titleRenamed: true }
       : {}),
     providerInstanceId: modelSelection.instanceId,
     modelSelection,

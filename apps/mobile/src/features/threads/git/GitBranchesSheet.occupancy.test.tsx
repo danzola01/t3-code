@@ -5,7 +5,7 @@ import { expect, it, vi } from "vite-plus/test";
 const checkout = vi.hoisted(() => ({
   projectRoot: "",
   worktreePath: null as string | null,
-  branches: [] as Array<{ name: string; worktreePath: string | null }>,
+  branches: [] as Array<{ name: string; worktreePath: string | null; current?: boolean }>,
 }));
 
 vi.mock("@react-navigation/native", () => ({
@@ -48,9 +48,11 @@ vi.mock("../../../state/use-thread-detail", () => ({
 vi.mock("../../../state/use-selected-thread-git-state", () => ({
   useSelectedThreadGitState: () => ({
     selectedThreadBranches: checkout.branches,
-    selectedThreadBranchesLoading: false,
     gitOperationLabel: null,
   }),
+}));
+vi.mock("../../../state/queries", () => ({
+  usePaginatedBranches: () => ({ data: null, refs: [], isPending: false }),
 }));
 vi.mock("../../../state/use-selected-thread-git-actions", () => ({
   useSelectedThreadGitActions: () => ({ canChangeThreadBranch: true }),

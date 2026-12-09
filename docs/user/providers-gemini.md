@@ -132,6 +132,7 @@ wait a moment and try again or temporarily select another model.
 
 ## Usage And Quotas
 
+Enable Gemini and allow **Usage access** in **Settings → Providers** to include its history and quotas.
 Open **Usage** to see saved Gemini CLI token history and estimated API-equivalent costs, including
 work outside T3 Code in the same Gemini home. These estimates are not your company's subscription bill.
 
